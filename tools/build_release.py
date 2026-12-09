@@ -10,6 +10,7 @@ ROOT_FILES = [
     'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'VALIDATION.md', 'requirements-windows.lock.txt',
     'requirements-neural.lock.txt', 'setup-windows.ps1', 'setup-neural.ps1',
     'run-windows.ps1', 'run-windows.cmd',
+    'docs/images/comparison-redacted.png',
 ]
 
 
@@ -28,7 +29,7 @@ def main():
     hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     manifest = {'version': version, 'type': 'source-only', 'files_sha256': hashes,
                 'excludes': ['environments', 'model weights', 'recordings', 'research samples',
-                             'legacy references', 'local shortcuts', 'personal screenshots']}
+                             'legacy references', 'local shortcuts', 'unredacted personal screenshots']}
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as output:
         for path in files:
             output.write(path, f'{prefix}/{path.relative_to(ROOT).as_posix()}')
