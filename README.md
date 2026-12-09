@@ -82,7 +82,7 @@ DSHOW（DirectShow）和 MSMF（Microsoft Media Foundation）是 Windows 的摄�
 
 - 所选 CSV 保存逐帧额头 RGB、采样质量与传统方法结果；同名 `.comparison.csv` 保存对应窗口的传统/NN 对照及模型原生心率。
 - 勾选“保存研究样本”后，`research-data/` 保存人脸裁剪、时间戳、RGB、预测波形、算法参数和源视频/权重指纹。
-- 推理与导出在本机进行。仓库和源码发布包不包含私人录像、截图、人脸样本或测试数据；安装依赖/模型时需要联网。
+- 推理与导出在本机进行。仓库和源码发布包仅包含作者授权且已遮挡的演示截图，不包含原始私人录像、未遮挡截图、人脸样本或测试数据；安装依赖/模型时需要联网。
 - 研究样本是输入与预测记录，不包含同步参考 PPG。训练改进的精度验证仍需另行采集或获得参考信号。
 
 ## 常见问题
@@ -122,6 +122,6 @@ DSHOW（DirectShow）和 MSMF（Microsoft Media Foundation）是 Windows 的摄�
 
 源码包的干净安装和运行验证记录见 [VALIDATION.md](VALIDATION.md)。
 
-生成源码包：`python tools/build_release.py`。发布包按白名单包含应用源码、测试、工具和文档，不包含历史源码、环境、权重、人脸样本、录像、截图或本机快捷方式。
+生成源码包：`python tools/build_release.py`。发布包按白名单包含应用源码、测试、工具和文档，包含作者授权且已遮挡的演示截图，不包含历史源码、环境、权重、人脸样本、录像、未遮挡截图或本机快捷方式。
 
 参考：[MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker)、[POS 对照实现](https://github.com/ubicomplab/rPPG-Toolbox/blob/main/unsupervised_methods/methods/POS_WANG.py)。
